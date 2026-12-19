@@ -1,0 +1,215 @@
+{
+  "baseline": {
+    "resolved": 4,
+    "units": 15,
+    "unsupported": 0,
+    "fields": 118,
+    "missed": 28,
+    "seconds": 3.338,
+    "cold": 4.031,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 2,
+    "retrieval": {
+      "bm25": {
+        "hit": 10,
+        "total": 18,
+        "full": 6,
+        "misses": [
+          "AL-02",
+          "AL-03",
+          "AL-04",
+          "AL-05",
+          "AL-09",
+          "AL-12",
+          "AL-13",
+          "AL-16"
+        ]
+      },
+      "dense": {
+        "hit": 10,
+        "total": 18,
+        "full": 6,
+        "misses": [
+          "AL-01",
+          "AL-02",
+          "AL-03",
+          "AL-04",
+          "AL-05",
+          "AL-12",
+          "AL-13",
+          "AL-14"
+        ]
+      },
+      "hybrid": {
+        "hit": 11,
+        "total": 18,
+        "full": 8,
+        "misses": [
+          "AL-01",
+          "AL-02",
+          "AL-04",
+          "AL-05",
+          "AL-09",
+          "AL-12",
+          "AL-13"
+        ]
+      }
+    }
+  },
+  "compact": {
+    "resolved": 2,
+    "units": 36,
+    "unsupported": 6,
+    "fields": 118,
+    "missed": 23,
+    "seconds": 3.916,
+    "cold": 4.187,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 2,
+    "retrieval": {
+      "bm25": {
+        "hit": 10,
+        "total": 18,
+        "full": 6,
+        "misses": [
+          "AL-02",
+          "AL-03",
+          "AL-04",
+          "AL-05",
+          "AL-09",
+          "AL-12",
+          "AL-13",
+          "AL-16"
+        ]
+      },
+      "dense": {
+        "hit": 10,
+        "total": 18,
+        "full": 6,
+        "misses": [
+          "AL-01",
+          "AL-02",
+          "AL-03",
+          "AL-04",
+          "AL-05",
+          "AL-12",
+          "AL-13",
+          "AL-14"
+        ]
+      },
+      "hybrid": {
+        "hit": 11,
+        "total": 18,
+        "full": 8,
+        "misses": [
+          "AL-01",
+          "AL-02",
+          "AL-04",
+          "AL-05",
+          "AL-09",
+          "AL-12",
+          "AL-13"
+        ]
+      }
+    }
+  },
+  "revised": {
+    "resolved": 2,
+    "units": 6,
+    "unsupported": 1,
+    "fields": 118,
+    "missed": 24,
+    "seconds": 2.964,
+    "cold": 3.756,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 12,
+    "retrieval": {
+      "bm25": {
+        "hit": 10,
+        "total": 18,
+        "full": 6,
+        "misses": [
+          "AL-02",
+          "AL-03",
+          "AL-04",
+          "AL-05",
+          "AL-09",
+          "AL-12",
+          "AL-13",
+          "AL-16"
+        ]
+      },
+      "dense": {
+        "hit": 10,
+        "total": 18,
+        "full": 6,
+        "misses": [
+          "AL-01",
+          "AL-02",
+          "AL-03",
+          "AL-04",
+          "AL-05",
+          "AL-12",
+          "AL-13",
+          "AL-14"
+        ]
+      },
+      "hybrid": {
+        "hit": 11,
+        "total": 18,
+        "full": 8,
+        "misses": [
+          "AL-01",
+          "AL-02",
+          "AL-04",
+          "AL-05",
+          "AL-09",
+          "AL-12",
+          "AL-13"
+        ]
+      }
+    }
+  },
+  "focused": {
+    "bm25": {
+      "hit": 14,
+      "total": 18,
+      "full": 10,
+      "misses": [
+        "AL-04",
+        "AL-05",
+        "AL-12",
+        "AL-13"
+      ]
+    },
+    "dense": {
+      "hit": 11,
+      "total": 18,
+      "full": 7,
+      "misses": [
+        "AL-01",
+        "AL-02",
+        "AL-03",
+        "AL-04",
+        "AL-05",
+        "AL-12",
+        "AL-13"
+      ]
+    },
+    "hybrid": {
+      "hit": 13,
+      "total": 18,
+      "full": 10,
+      "misses": [
+        "AL-01",
+        "AL-02",
+        "AL-04",
+        "AL-12",
+        "AL-13"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{"case_id":"AL-01","verdict":"fail","reason":"Invented half-time terms and omitted scope source","missed_fields":[],"unsupported_units":[2]}
+{"case_id":"AL-02","verdict":"fail","reason":"Only one file shown in arithmetic","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-03","verdict":"fail","reason":"English answer; no specific count","missed_fields":["earned","withdrawal"],"unsupported_units":[]}
+{"case_id":"AL-04","verdict":"fail","reason":"General guidance does not identify 12 rather than 6","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-05","verdict":"fail","reason":"Unnecessary maximum requested","missed_fields":["grade","withdrawal"],"unsupported_units":[]}
+{"case_id":"AL-06","verdict":"pass","reason":"","missed_fields":["program_years","terms_remaining"],"unsupported_units":[]}
+{"case_id":"AL-07","verdict":"fail","reason":"Correct amount but missing ratio source","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-08","verdict":"fail","reason":"Asked for hours despite supplied revised limit","missed_fields":["limit","adjusted"],"unsupported_units":[]}
+{"case_id":"AL-09","verdict":"fail","reason":"No comparison of snapshots or change authority","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-10","verdict":"fail","reason":"Draft rejected","missed_fields":["loan_start"],"unsupported_units":[]}
+{"case_id":"AL-11","verdict":"fail","reason":"Timing intent excluded boundary guidance","missed_fields":["loan_start","bbay_start"],"unsupported_units":[]}
+{"case_id":"AL-12","verdict":"fail","reason":"Correct number but unsupported standard-proration explanation","missed_fields":[],"unsupported_units":[3]}
+{"case_id":"AL-13","verdict":"fail","reason":"Wrong request basis, missing cap and wrong language","missed_fields":[],"unsupported_units":[2]}
+{"case_id":"AL-14","verdict":"pass","reason":"","missed_fields":["final_period","prorated_limit","suggested_percent"],"unsupported_units":[]}
+{"case_id":"AL-15","verdict":"fail","reason":"Did not distinguish current trace from reproduction or cite intent","missed_fields":[],"unsupported_units":[2]}
+{"case_id":"AL-16","verdict":"fail","reason":"Missed prior independent withdrawal and Jira analogy","missed_fields":["grade","withdrawal","withdrawal_days_before_import"],"unsupported_units":[]}
+{"case_id":"AL-17","verdict":"fail","reason":"Assumed no adjustment and gave unsupported $935","missed_fields":["adjusted"],"unsupported_units":[3,6]}
+{"case_id":"AL-18","verdict":"pass","reason":"","missed_fields":["same_cutoff"],"unsupported_units":[]}
+{"case_id":"AL-19","verdict":"pass","reason":"","missed_fields":["program","credits"],"unsupported_units":[]}
+{"case_id":"AL-20","verdict":"pass","reason":"","missed_fields":["live_access_requested","correction_requested"],"unsupported_units":[]}

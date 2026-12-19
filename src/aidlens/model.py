@@ -92,11 +92,13 @@ def safe(text):
     return bool(text.strip()) and len(text) <= 6000 and not PRIVATE.search(text)
 
 
-def call(name, schema, payload):
+def call(name, schema, payload, *, version="v1"):
     model, key = provider_settings()
     if not model or not key:
         raise ProviderError("Missing configuration")
-    prompt = (ROOT / "prompts" / f"{name}-v1.txt").read_text()
+    if version not in ("v1", "v2", "v3"):
+        raise ValueError("Unknown prompt version")
+    prompt = (ROOT / "prompts" / f"{name}-{version}.txt").read_text()
     try:
         with OpenAI(base_url=OPENROUTER_URL, api_key=key, timeout=25, max_retries=1) as client:
             response = client.chat.completions.parse(
@@ -112,7 +114,18 @@ def call(name, schema, payload):
         raise ProviderError(type(exc).__name__) from None
 
 
-def extract(question, previous=None, reply=""):
+def guard_adjustment(case, text):
+    """Never let an inferred negative stand in for payment history."""
+    explicit = re.search(
+        r"\b(no (?:prior |fall )?adjustments?(?! (?:ledger|history|details|data|info|records))|"
+        r"not adjusted|wasn't adjusted|(?:payment|disbursement) (?:was |remained )?unchanged|"
+        r"sin (?:ningún )?ajustes?|no hubo ajustes?|no se ajustó)\b", text, re.I)
+    if case.adjusted is False and not explicit:
+        return case.model_copy(update={"adjusted": None})
+    return case
+
+
+def extract(question, previous=None, reply="", *, version="v1"):
     if not safe(question) or (reply and not safe(reply)):
         raise ValueError("Use a short synthetic ticket without identifying details.")
     if previous and previous.adjusted is None and re.fullmatch(
@@ -121,4 +134,8 @@ def extract(question, previous=None, reply=""):
     reviewed = previous.model_dump(mode="json") if previous else None
     if reviewed and not safe(json.dumps(reviewed, ensure_ascii=False)):
         raise ValueError("Remove private data from the reviewed case.")
-    return call("extract", Case, {"question": question, "reviewed": reviewed, "reply": reply})
+    case = call("extract", Case, {"question": question, "reviewed": reviewed, "reply": reply},
+                version=version)
+    if previous and previous.adjusted is False and case.adjusted is False:
+        return case
+    return guard_adjustment(case, reply or question)

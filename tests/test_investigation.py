@@ -121,3 +121,47 @@ def test_instruction_in_evidence():
 
 def test_original_amount_cannot_establish_adjustment():
     assert run(case(net_paid="2750"))["code"] == "adjustment"
+
+
+def test_unconfirmed_negative():
+    from aidlens.model import guard_adjustment
+    c = case(adjusted=False)
+    assert guard_adjustment(c, "The payment history is missing").adjusted is None
+    assert guard_adjustment(c, "No adjustment was made").adjusted is False
+
+
+def test_variations_do_not_modify_the_case():
+    from aidlens.qa import inventory, scenarios
+    from aidlens.retrieve import load
+    engine = load()
+    c = case(adjusted=False)
+    original = c.model_dump()
+    items = scenarios(c, engine)
+    assert len(inventory(engine)) == 5
+    assert len(items) == 5
+    assert c.model_dump() == original
+    assert all(set(i["related"]) <= inventory(engine).keys() for i in items)
+    reversal = next(i for i in items if i["title"] == "Posted reversal")
+    assert reversal["steps"][-1].endswith("$100.00")
+    assert scenarios(case(intent="unsupported"), engine) == []
+
+
+def test_header_removal_preserves_real_questions():
+    from aidlens.query import focus
+    assert focus("2027-28 Direct Subsidized, semester program. Why?") == "Why?"
+    for text in ("Is this a 2026-27 Direct Loan semester?", "CC-JIRA-104",
+                 "2026-27 Direct Loan semester starts June. Why?"):
+        assert focus(text) == text
+
+
+def test_qa_button_and_reset(monkeypatch):
+    import aidlens.graph as graph
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setattr(graph, "review", lambda *_: case())
+    app = AppTest.from_file("../app.py", default_timeout=20).run()
+    for label in ("Spring balance", "Review timeline", "Confirm & investigate", "Generate QA scenarios"):
+        next(b for b in app.button if b.label == label).click().run()
+        assert not app.exception
+    assert any(e.label == "Withdrawal timing" for e in app.expander)
+    next(b for b in app.button if b.label == "New case").click().run()
+    assert "qa_revision" not in app.session_state

@@ -1,9 +1,5 @@
 """AidLens · Streamlit investigation workspace."""
-import sys
-from pathlib import Path
 from uuid import uuid4
-
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 import streamlit as st
 from pydantic import ValidationError
@@ -12,6 +8,7 @@ from aidlens.graph import review, lines, workflow
 from aidlens.ingest import corpus
 from aidlens.model import Case, Event, ProviderError, safe
 from aidlens.retrieve import cached_retriever
+from aidlens.qa import inventory, scenarios
 
 st.set_page_config(page_title="AidLens | Case review", page_icon="🔎", layout="wide")
 st.markdown("""
@@ -211,6 +208,34 @@ def editor(c):
             st.rerun()
 
 
+def qa_panel(case):
+    st.divider()
+    st.subheader("Regression scenarios")
+    specs = inventory(engine)
+    st.caption(f"One change at a time · {len(specs)} CampusCore specifications · not executed")
+    if st.button("Generate QA scenarios", icon=":material/science:"):
+        ss.qa_revision = ss.revision
+    if ss.get("qa_revision") != ss.revision:
+        return
+    items = scenarios(case, engine)
+    st.caption("Candidate tests only. Related specifications are not proof of coverage or a gap.")
+    if not items:
+        st.info("No supported variation for these facts. Review the inventory below.")
+    for item in items:
+        with st.expander(item["title"]):
+            st.write("**Change:** " + item["change"])
+            st.write("**Check:** " + item["expectation"])
+            if item["steps"]:
+                st.code("\n".join(item["steps"]), language=None)
+            st.caption("Basis · " + item["source"])
+            st.write("**Potential gap to review**")
+            st.text(item["difference"])
+            st.caption("Related: " + (", ".join(item["related"]) or "No listed match"))
+    with st.expander("Inspect test inventory"):
+        for row in specs.values():
+            st.text(row["text"])
+
+
 def tri(label, value):
     return st.selectbox(label, [None, True, False], index=[None, True, False].index(value),
                         format_func=lambda x: {None:"Unknown",True:"Yes",False:"No"}[x])
@@ -270,6 +295,8 @@ else:
                 ss.result = None
                 ss.revision += 1
                 st.rerun()
+            if ss.result["route"] != "retrieval_only" and c.intent != "unsupported":
+                qa_panel(c)
         elif "case" in ss:
             with st.container(border=True):
                 editor(ss.case)

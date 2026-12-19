@@ -13,7 +13,7 @@ Start with the [20-case worksheet](review.md) and [corpus findings](corpus_revie
 
 From the repository root with Python 3.9+ run:
 
-    python3 -B evaluation/validate.py
+    uv run --locked python -B evaluation/validate.py
 
 No packages, network or credentials are needed. The validator checks structure and compares SHA-256 hashes for 55 Markdown records, the manifest, both JSONL files and the worksheet against [v1.lock.json](v1.lock.json). It does not certify semantic accuracy or execute the app.
 

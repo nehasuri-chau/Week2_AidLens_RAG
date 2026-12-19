@@ -5,6 +5,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from .calculate import Decision, check
+from .query import focus
 from .model import Case, Draft, ProviderError, call, safe, extract
 
 FAQ = "FSA-2627-FAQ-"
@@ -49,7 +50,10 @@ def search(engine, question, c=None):
         options = dict(award_year=c.award_year, loan_type=kind, product_version=c.product_version,
                        transition=c.intent == "scope",
                        confirmed=[f"{e.term} {e.event_type}: {e.evidence_span}" for e in c.events])
-    hits = engine.search(question, **options)
+    # Keep the original ticket for extraction/drafting and the confirmed scope
+    # for filtering. Remove a scope-only header only from the ranking text.
+    ranked_question = focus(question) if c and c.award_year and c.loan_type else question
+    hits = engine.search(ranked_question, **options)
     if not c or c.intent == "unsupported":
         return hits
     # Retrieve missing primary evidence via independent scoped lookups. Never

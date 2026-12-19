@@ -1,0 +1,22 @@
+{
+  "run": "revised",
+  "workers": 4,
+  "utc": "2026-12-19T21:35:22.013465+00:00",
+  "cold_seconds": 3.756,
+  "model": "openai/gpt-4.1-mini",
+  "embedding_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "index": "f1422c5598651e1c354abae58cd944c7b5755a966fe503c92818f467cf381f65",
+  "hashes": {
+    "draft-v1.txt": "29be5d896946412dbc4dd6bc4d7f2b93234b76aec4af8bd00757b927317461a7",
+    "extract-v1.txt": "c74a71179a3029d869d63048275d2fc1ad8634df1ea604065f6ae11d4cadd54e",
+    "extract-v2.txt": "798b1a6cfaa08b669a649f1a09e93c7f62e083b505a8d1da2461e93b3cc60f7f",
+    "ingest.py": "cd29050ace756f31749b72bfd57d5f0600986ab033181b3d454051cf09ad37a2",
+    "config.py": "833c679b9d562ff73e6441fabaabf09e0b29bd5211d926b5186d201fd659a203",
+    "calculate.py": "a40aaa4bd06147ce29d37dfc179e4675ca4005ac32d4b67536aa7254121dca15",
+    "graph.py": "b51406e6fb23e28c2a72fac4436f4fbafcb7f791131324a117644f0a1a2dccb8",
+    "model.py": "5c1daa0bdfa0a6d067800142884a27c9050fff9520a58cfa2ca63b0f542deb8a",
+    "check_setup.py": "124b01e48c0967dd545cb50d330bebec6db9c123e90f0aac00672639b3e4395b",
+    "retrieve.py": "dd7412530d4f62a9fbfb8a537b5a4be81368403e6edd6f3dafe67883d8118966",
+    "evaluate.py": "fc91372958e4a5305dd7b36a794ac2449ac6deca8c003657da351aec1f5c21da"
+  }
+}

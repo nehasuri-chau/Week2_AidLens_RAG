@@ -1,4 +1,7 @@
 # Week2_AidLens_RAG
+
+[Implementation prompt and M8 handoff](docs/AidLens-Implementation-M8.md) · [Evaluation report](evaluation/report.md)
+
 ## AidLens · local setup
 
 A course prototype for investigating synthetic Direct Loan support tickets. The
@@ -8,21 +11,20 @@ See M6 below for the Streamlit investigation workspace.
 
 ### Reproduce the environment
 
-From this repository root with uv on macOS arm64 (Python 3.12.16):
+From the repository root with [uv](https://docs.astral.sh/uv/) on your PATH
+(tested on macOS arm64, Python 3.12.16). No activation or PYTHONPATH is needed.
+For an existing setup, launch directly with `uv run streamlit run app.py`.
+For a fresh checkout, first run:
 
 ```sh
-uv venv --python 3.12.16 .venv
-uv pip sync --python .venv/bin/python requirements.txt
-uv pip check --python .venv/bin/python
-source .venv/bin/activate
-export PYTHONPATH=src
-python evaluation/validate.py
-python -m aidlens.check_setup
+uv sync --locked
+uv run python evaluation/validate.py
+uv run python -m aidlens.check_setup
 ```
 
 The first model run needs network access and roughly 1.1 GB for multilingual
 E5-base. The revision is pinned in [config.py](src/aidlens/config.py).
-Repeat with `python -m aidlens.check_setup --offline` to test the cache.
+Repeat with `uv run python -m aidlens.check_setup --offline` to test the cache.
 Two independent toy queries (English and Spanish) must prefer the enrollment
 passage over a library passage in a temporary FAISS index. No evaluation
 tickets are used. This is not a retrieval benchmark.
@@ -38,7 +40,7 @@ with structured output support. Shell values take precedence over file values.
 Never include credentials in code, chat, screenshots or version control.
 
 ```sh
-python -m aidlens.check_setup --provider
+uv run python -m aidlens.check_setup --provider
 ```
 
 This separate check sends a short synthetic Spanish sentence for JSON extraction
@@ -46,22 +48,29 @@ and may incur usage charges. Exit 0 means the expected value was returned;
 2 means configuration is missing; 1 means the call or response failed. Without
 a successful call, treat generation as unverified and use local checks only.
 
-[requirements.in](requirements.in) lists direct dependencies. To refresh pins
-intentionally, run `uv pip compile --python .venv/bin/python requirements.in -o requirements.txt --no-header`,
-then sync and rerun the checks. The lock targets the tested platform.
+[pyproject.toml](pyproject.toml) declares the application and development dependencies.
+Use `uv add PACKAGE` or `uv add --dev PACKAGE`, then commit [uv.lock](uv.lock)
+with the project metadata. The default sync includes pytest and installs the
+local source package in editable mode. Use `uv sync --locked` for a reproducible
+install. Keep the repository checkout for data and prompts.
+
+[requirements.txt](requirements.txt) is a generated course export, not the
+source of truth. Refresh it after dependency changes:
+
+```sh
+uv export --locked --no-hashes --no-annotate -o requirements.txt
+```
 
 ## M5 · local hybrid retrieval
 
 After setup, from the repository root:
 
 ```sh
-source .venv/bin/activate
-export PYTHONPATH=src
-python -m aidlens.retrieve --rebuild
-python -m aidlens.retrieve "CC-JIRA-104"
-python -m aidlens.retrieve "¿Cuándo se debe comprobar la matrícula antes de cada desembolso?" --mode dense
-python -m aidlens.retrieve "Which award year applies before July?" --year 2025-26 --transition
-python -m pytest -q tests
+uv run python -m aidlens.retrieve --rebuild
+uv run python -m aidlens.retrieve "CC-JIRA-104"
+uv run python -m aidlens.retrieve "¿Cuándo se debe comprobar la matrícula antes de cada desembolso?" --mode dense
+uv run python -m aidlens.retrieve "Which award year applies before July?" --year 2025-26 --transition
+uv run pytest -q
 ```
 
 The pinned E5 model must already be cached (run the setup check once online).
@@ -100,7 +109,7 @@ The smoke fixtures are separate from the frozen 20-case benchmark.
 From the repository root after M4 and M5:
 
 ```sh
-.venv/bin/python -m streamlit run app.py --server.headless=true --server.port=8501
+uv run streamlit run app.py
 ```
 
 Open http://127.0.0.1:8501. Keep the terminal open; Ctrl+C stops the server.
@@ -135,4 +144,38 @@ references and output format; human review is still necessary for meaning.
 Primary-source lookups supplement the original hybrid ranking for drafting.
 Use the unmodified search method for retrieval benchmarks and record supplemental
 lookups separately. No production system is accessed and no messages are sent.
-Run offline tests with `PYTHONPATH=src .venv/bin/python -m pytest -q tests`.
+Run offline tests with `uv run pytest -q`.
+
+## M7 · evaluation
+
+See the [measured results and limitations](evaluation/report.md). From the
+repository root, run:
+
+    uv run python evaluation/validate.py
+    uv run python evaluation/score.py
+    uv run python evaluation/compare_search.py
+
+These are offline. Scoring rebuilds results.csv and metrics.json from saved
+runs with audit.jsonl annotations. The search comparison prints JSONL to stdout.
+To collect a **new paid** run, use a fresh name:
+
+    uv run python -m aidlens.evaluate trial_01 --workers 4 --extraction v1
+
+OpenRouter sees only synthetic inputs and selected excerpts. Never substitute
+private tickets. Existing run folders cannot be overwritten. The original
+baseline/revised/compact runs used extraction prompts v1/v2/v3 respectively
+and draft v1. New runs also include the safeguards described in the report.
+Review predictions against the key before adding an audit.jsonl in that run
+folder, following the report's rubric. Do not copy prior verdicts. Then rerun
+score.py. No evaluation files belong in the retrieval index.
+
+## M8 · candidate QA scenarios
+
+After an investigation, select **Generate QA scenarios**. The app uses the
+reviewed model-extracted case and local rules, with no extra provider call.
+For Spring balance, confirm no adjustment and expand Posted reversal to
+see a changed ledger assumption and a separate calculation. Inspect test
+inventory shows all five synthetic specifications, not just search results.
+Related IDs come from topic mappings for this inventory; differences are
+review prompts, not evidence that a test passed or that coverage is absent.
+Editing the timeline or starting a new case removes old proposals.

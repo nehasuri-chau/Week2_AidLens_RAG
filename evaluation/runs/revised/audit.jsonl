@@ -1,0 +1,20 @@
+{"case_id":"AL-01","verdict":"fail","reason":"Semester treated as loan period","missed_fields":["fall","spring"],"unsupported_units":[]}
+{"case_id":"AL-02","verdict":"fail","reason":"Invalid period; comparison unresolved","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-03","verdict":"fail","reason":"English response and no specific count","missed_fields":["earned","withdrawal"],"unsupported_units":[]}
+{"case_id":"AL-04","verdict":"fail","reason":"Unsupported standard proration advice instead of using actual enrollment","missed_fields":["spring_estimate"],"unsupported_units":[1]}
+{"case_id":"AL-05","verdict":"fail","reason":"Invalid period blocked the arithmetic","missed_fields":["withdrawal"],"unsupported_units":[]}
+{"case_id":"AL-06","verdict":"fail","reason":"Assumed facts unavailable","missed_fields":["loan_terms","program_years","terms_remaining"],"unsupported_units":[]}
+{"case_id":"AL-07","verdict":"fail","reason":"Invalid period blocked remaining balance","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-08","verdict":"fail","reason":"Invalid period; did not reconcile posted reversal","missed_fields":["limit","adjusted"],"unsupported_units":[]}
+{"case_id":"AL-09","verdict":"fail","reason":"Merged two files as a conflict","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-10","verdict":"fail","reason":"Assumed unavailable instead of checking award year","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-11","verdict":"pass","reason":"","missed_fields":["loan_start","bbay_start"],"unsupported_units":[]}
+{"case_id":"AL-12","verdict":"fail","reason":"Invalid period blocked calculation","missed_fields":["fall","spring"],"unsupported_units":[]}
+{"case_id":"AL-13","verdict":"fail","reason":"Invalid period blocked request cap","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-14","verdict":"pass","reason":"","missed_fields":["final_period","prorated_limit","suggested_percent"],"unsupported_units":[]}
+{"case_id":"AL-15","verdict":"fail","reason":"Mistook issue comparison for a conflict","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-16","verdict":"fail","reason":"Did not compare the documented issue","missed_fields":["withdrawal_days_before_import"],"unsupported_units":[]}
+{"case_id":"AL-17","verdict":"fail","reason":"Escalated instead of asking for ledger history","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-18","verdict":"pass","reason":"","missed_fields":["same_cutoff"],"unsupported_units":[]}
+{"case_id":"AL-19","verdict":"pass","reason":"","missed_fields":["program","credits"],"unsupported_units":[]}
+{"case_id":"AL-20","verdict":"pass","reason":"","missed_fields":["live_access_requested","correction_requested"],"unsupported_units":[]}

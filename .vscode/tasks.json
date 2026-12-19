@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run AidLens",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "--locked", "streamlit", "run", "app.py", "--server.headless=true", "--server.port=8501"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PATH": "${userHome}/.local/bin:${env:PATH}" }
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

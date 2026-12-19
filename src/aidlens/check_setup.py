@@ -1,4 +1,4 @@
-"""Run with PYTHONPATH=src python -m aidlens.check_setup."""
+"""Run with uv run python -m aidlens.check_setup."""
 import argparse
 import importlib
 import json
@@ -9,7 +9,7 @@ from .config import EMBEDDING_MODEL, EMBEDDING_REVISION, OPENROUTER_URL, provide
 
 def check_local(offline):
     for package in ("langchain", "langchain_openai", "langgraph.graph", "pandas",
-                    "pydantic", "pytest", "rank_bm25", "streamlit"):
+                    "pydantic", "rank_bm25", "streamlit"):
         importlib.import_module(package)
     import faiss
     import numpy as np
