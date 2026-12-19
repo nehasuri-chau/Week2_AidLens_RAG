@@ -4,7 +4,7 @@
 A course prototype for investigating synthetic Direct Loan support tickets. The
 [corpus](data/README.md) and [evaluation baseline](evaluation/README.md) are
 separate. Only manifest-listed source records are candidates for indexing.
-This milestone verifies dependencies and model access, not a working chat app.
+See M6 below for the Streamlit investigation workspace.
 
 ### Reproduce the environment
 
@@ -49,3 +49,90 @@ a successful call, treat generation as unverified and use local checks only.
 [requirements.in](requirements.in) lists direct dependencies. To refresh pins
 intentionally, run `uv pip compile --python .venv/bin/python requirements.in -o requirements.txt --no-header`,
 then sync and rerun the checks. The lock targets the tested platform.
+
+## M5 · local hybrid retrieval
+
+After setup, from the repository root:
+
+```sh
+source .venv/bin/activate
+export PYTHONPATH=src
+python -m aidlens.retrieve --rebuild
+python -m aidlens.retrieve "CC-JIRA-104"
+python -m aidlens.retrieve "¿Cuándo se debe comprobar la matrícula antes de cada desembolso?" --mode dense
+python -m aidlens.retrieve "Which award year applies before July?" --year 2025-26 --transition
+python -m pytest -q tests
+```
+
+The pinned E5 model must already be cached (run the setup check once online).
+No OpenRouter calls are made. Only Markdown listed in the source manifest
+under data/raw is ingested. The current 55 short records stay intact. Navigation
+links are retained as metadata, not indexed as evidence. Larger documents split
+at section or line boundaries with a 400-token budget including the passage
+prefix; oversized prose uses 40-token overlap. Oversized tables and fenced
+traces require manual splitting rather than silent truncation.
+
+The ignored indexes directory contains chunks.json (FAISS row order, metadata,
+text and BM25 tokens), dense.faiss (normalized inner products), and metadata.json
+(model, revision, fingerprint and artifact checksums). BM25 statistics are
+reconstructed from the stored tokens. A source, manifest or retrieval-code
+change invalidates the cache. Load only locally generated index files.
+
+For application use, import corpus from aidlens.ingest and cached_retriever
+from aidlens.retrieve. Use cached_retriever(corpus()[0]) across UI reruns.
+Call search with the original question and optional confirmed event strings
+in chronological order. Pass award_year (YYYY-YY), loan_type, product_version
+and transition explicitly from confirmed state. Do not infer a year from the
+payment date. Use transition=True only for a transition question; it permits
+the specific prior-year exception in H4-SCOPE, not other historical guidance.
+Use Direct Subsidized, Direct Unsubsidized or Parent PLUS as loan types;
+omit unknowns. Unsupported types return no evidence.
+
+Modes: bm25, dense and hybrid (default). Each method keeps up to ten eligible
+candidates. Hybrid sums 1/(60 + one-based rank) by chunk and breaks ties by
+chunk ID. Inspect the original method scores and ranks, matched terms, scope
+metadata, caveats and evidence text in up to five results. Ranks do not measure
+confidence. A matching reproduction is not proof of current execution.
+The smoke fixtures are separate from the frozen 20-case benchmark.
+
+## M6 · run the investigation workspace
+
+From the repository root after M4 and M5:
+
+```sh
+.venv/bin/python -m streamlit run app.py --server.headless=true --server.port=8501
+```
+
+Open http://127.0.0.1:8501. Keep the terminal open; Ctrl+C stops the server.
+Restart after editing imported modules (file watching is off). The server binds
+to loopback. No real student data is permitted. The synthetic-only confirmation
+and identifier checks are safeguards, not a de-identification service. OpenRouter
+receives synthetic text for extraction and reviewed facts plus selected evidence
+for drafting. Hosted calls may incur charges. Without a working provider, use
+the labeled local retrieval view, not the draft as an evaluated answer.
+
+1. Choose **Spring balance** or enter a synthetic English or Spanish ticket.
+   Select **Review timeline**. Check every inferred field and event against
+   the ticket. Edit the grid in effective order; scroll horizontally for
+   posting details. Record money without currency separators. Blank means
+   unknown. Use fall-spring for the two-term calculator and semester for calendar.
+2. **Confirm & investigate** checks for missing facts and conflicts, retrieves
+   applicable evidence, calculates in Decimal and requests a cited draft.
+   For the spring sample, leave adjustment unknown, then answer **No adjustment**.
+   The expected balance is $0, based on 12/24 × $5,500 less $2,750.
+3. **Edit timeline & facts** discards the prior result. To try the alternative
+   grade scenario replace withdrawal with incomplete, remove dropped-credit
+   values, correct source text and confirm continued enrollment. Alternatively
+   send a correction using the follow-up box and recheck the updated facts.
+4. **New case** clears per-case state. Try **Ledger conflict** (simulated
+   handoff, no external action) or **Consulta en español** (grade guidance).
+   Expand evidence to inspect the precise source line and full summary.
+
+The application separates structured extraction and human review from the
+stateless LangGraph decision workflow. Calculations cover reviewed annual
+two-semester examples only. The application validates citation IDs, line
+references and output format; human review is still necessary for meaning.
+Primary-source lookups supplement the original hybrid ranking for drafting.
+Use the unmodified search method for retrieval benchmarks and record supplemental
+lookups separately. No production system is accessed and no messages are sent.
+Run offline tests with `PYTHONPATH=src .venv/bin/python -m pytest -q tests`.
