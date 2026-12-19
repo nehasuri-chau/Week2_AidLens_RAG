@@ -1,0 +1,13 @@
+faiss-cpu
+langchain
+langchain-openai
+langgraph
+numpy
+pandas
+pydantic>=2
+pytest
+python-dotenv
+rank-bm25
+sentence-transformers
+streamlit
+openai

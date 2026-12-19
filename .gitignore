@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AidLens local outputs and credentials
+.env.*
+!.env.example
+/indexes/
+/data/processed/
+/logs/
+/evaluation/raw_runs/
+.streamlit/secrets.toml
