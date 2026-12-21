@@ -1,0 +1,32 @@
+{
+  "run": "m71_final",
+  "workers": 4,
+  "extraction": "v4",
+  "utc": "2026-12-21T02:39:32.575400+00:00",
+  "cold_seconds": 2.995,
+  "model": "openai/gpt-4.1-mini",
+  "embedding_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "index": "9cbf30af2d7182c1e6606a547862e3ef9bdf68fb3ac3bdf0b72aff1daf72009f",
+  "hashes": {
+    "draft-v2.txt": "c36200af8523434eb4ee52bc896d439a1bf78d6ceab501c6a3c75a78044d8076",
+    "draft-v1.txt": "29be5d896946412dbc4dd6bc4d7f2b93234b76aec4af8bd00757b927317461a7",
+    "extract-v4.txt": "2e16b7fcbdd4f56ab8972501955b4dda42782db924881bf6784c838e4aaf834f",
+    "extract-v1.txt": "c74a71179a3029d869d63048275d2fc1ad8634df1ea604065f6ae11d4cadd54e",
+    "extract-v3.txt": "f8a3c97bd20f6e8bd60f33cfcb377ad0fb53f681867f5f49104ba6792d57b677",
+    "extract-v2.txt": "798b1a6cfaa08b669a649f1a09e93c7f62e083b505a8d1da2461e93b3cc60f7f",
+    "intake.py": "9ce4ad9ede67cfda0db3a700602e2ec496b0eda2165ddd88a84474b1e98fdff0",
+    "ingest.py": "cd29050ace756f31749b72bfd57d5f0600986ab033181b3d454051cf09ad37a2",
+    "config.py": "833c679b9d562ff73e6441fabaabf09e0b29bd5211d926b5186d201fd659a203",
+    "query.py": "7b275bdf7c06e2d81623fa03a369688f55f90e9aae16353e967d9b3b2b6af9aa",
+    "calculate.py": "757e14510b5780fdc05bc54db4970a3d26a35499b8ef457df5cd4b2f9d78f96e",
+    "graph.py": "5815a92a9d5e94a805bc13297a3c58e072b9471551f578c0685f5bda5938f43f",
+    "__init__.py": "645f2be338ee54f7fa0c3a57563887f1e17c9f2bb4ff5a572bcbc9c4ef5106de",
+    "model.py": "00d6c4cdbc1aff642b117170973d337ebe06ac043bda0cf7ba25b4d1c5636a76",
+    "check_setup.py": "014661e333355ee626b86d63c95f1e84a2fb6b3393ce54a9487c7f8babf29c44",
+    "retrieve.py": "a16b2ce407c70debf3d74b19a10c5c50d5b39a00df0dc4d88980b72a40a2e2ed",
+    "evaluate.py": "ec8e42b9689d55bba2c8711a2cb74454485c208720afc99e83f42953b27f0a40",
+    "grounding.py": "e3381d7ffac2958baeeb12d8b4e12eee9f857b51409eb2bd48f4c363641f3e35",
+    "reconcile.py": "1a18271ce3436e2d80b0ad84630d8939d9a551413168ce58079df1fe6571c02a",
+    "qa.py": "8a632cbff29beb82e424abb268dab86116f67084bfb6070a25ffce971baef285"
+  }
+}

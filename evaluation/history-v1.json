@@ -1,0 +1,280 @@
+{
+  "baseline": {
+    "resolved": 4,
+    "units": 15,
+    "unsupported": 0,
+    "fields": 118,
+    "missed": 28,
+    "seconds": 3.338,
+    "cold": 4.031,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 2,
+    "retrieval": {
+      "bm25": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "dense": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "hybrid": {
+        "hit": 11,
+        "total": 18,
+        "full": 8
+      }
+    }
+  },
+  "compact": {
+    "resolved": 2,
+    "units": 36,
+    "unsupported": 6,
+    "fields": 118,
+    "missed": 23,
+    "seconds": 3.916,
+    "cold": 4.187,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 2,
+    "retrieval": {
+      "bm25": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "dense": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "hybrid": {
+        "hit": 11,
+        "total": 18,
+        "full": 8
+      }
+    }
+  },
+  "m71_after": {
+    "resolved": 5,
+    "units": 17,
+    "unsupported": 1,
+    "fields": 118,
+    "missed": 23,
+    "seconds": 3.294,
+    "cold": 3.779,
+    "escalated": 2,
+    "required": 3,
+    "unnecessary": 8,
+    "retrieval": {
+      "bm25": {
+        "hit": 18,
+        "total": 18,
+        "full": 15
+      },
+      "dense": {
+        "hit": 17,
+        "total": 18,
+        "full": 12
+      },
+      "hybrid": {
+        "hit": 18,
+        "total": 18,
+        "full": 12
+      }
+    }
+  },
+  "m71_before": {
+    "resolved": 3,
+    "units": 16,
+    "unsupported": 2,
+    "fields": 118,
+    "missed": 29,
+    "seconds": 3.772,
+    "cold": 4.248,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 3,
+    "retrieval": {
+      "bm25": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "dense": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "hybrid": {
+        "hit": 11,
+        "total": 18,
+        "full": 8
+      }
+    }
+  },
+  "m71_checked": {
+    "resolved": 8,
+    "units": 44,
+    "unsupported": 6,
+    "fields": 118,
+    "missed": 4,
+    "seconds": 3.81,
+    "cold": 3.841,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 2,
+    "retrieval": {
+      "bm25": {
+        "hit": 18,
+        "total": 18,
+        "full": 15
+      },
+      "dense": {
+        "hit": 17,
+        "total": 18,
+        "full": 12
+      },
+      "hybrid": {
+        "hit": 18,
+        "total": 18,
+        "full": 12
+      }
+    }
+  },
+  "m71_final": {
+    "resolved": 15,
+    "units": 47,
+    "unsupported": 0,
+    "fields": 118,
+    "missed": 0,
+    "seconds": 2.998,
+    "cold": 2.995,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 1,
+    "retrieval": {
+      "bm25": {
+        "hit": 18,
+        "total": 18,
+        "full": 15
+      },
+      "dense": {
+        "hit": 17,
+        "total": 18,
+        "full": 12
+      },
+      "hybrid": {
+        "hit": 18,
+        "total": 18,
+        "full": 12
+      }
+    }
+  },
+  "m71_release": {
+    "resolved": 15,
+    "units": 50,
+    "unsupported": 1,
+    "fields": 118,
+    "missed": 0,
+    "seconds": 3.252,
+    "cold": 3.657,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 0,
+    "retrieval": {
+      "bm25": {
+        "hit": 18,
+        "total": 18,
+        "full": 15
+      },
+      "dense": {
+        "hit": 17,
+        "total": 18,
+        "full": 12
+      },
+      "hybrid": {
+        "hit": 18,
+        "total": 18,
+        "full": 12
+      }
+    }
+  },
+  "m71_verify": {
+    "resolved": 15,
+    "units": 49,
+    "unsupported": 1,
+    "fields": 118,
+    "missed": 0,
+    "seconds": 2.984,
+    "cold": 2.779,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 0,
+    "retrieval": {
+      "bm25": {
+        "hit": 18,
+        "total": 18,
+        "full": 15
+      },
+      "dense": {
+        "hit": 17,
+        "total": 18,
+        "full": 12
+      },
+      "hybrid": {
+        "hit": 18,
+        "total": 18,
+        "full": 12
+      }
+    }
+  },
+  "revised": {
+    "resolved": 2,
+    "units": 6,
+    "unsupported": 1,
+    "fields": 118,
+    "missed": 24,
+    "seconds": 2.964,
+    "cold": 3.756,
+    "escalated": 3,
+    "required": 3,
+    "unnecessary": 12,
+    "retrieval": {
+      "bm25": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "dense": {
+        "hit": 10,
+        "total": 18,
+        "full": 6
+      },
+      "hybrid": {
+        "hit": 11,
+        "total": 18,
+        "full": 8
+      }
+    }
+  },
+  "focused": {
+    "bm25": {
+      "hit": 14,
+      "total": 18,
+      "full": 10
+    },
+    "dense": {
+      "hit": 11,
+      "total": 18,
+      "full": 7
+    },
+    "hybrid": {
+      "hit": 13,
+      "total": 18,
+      "full": 10
+    }
+  }
+}

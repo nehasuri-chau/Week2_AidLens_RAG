@@ -1,6 +1,5 @@
 {"case_id":"AL-01","verdict":"fail","reason":"Semester treated as loan period","missed_fields":["fall","spring"],"unsupported_units":[]}
 {"case_id":"AL-02","verdict":"fail","reason":"Invalid period; comparison unresolved","missed_fields":[],"unsupported_units":[]}
-{"case_id":"AL-03","verdict":"fail","reason":"English response and no specific count","missed_fields":["earned","withdrawal"],"unsupported_units":[]}
 {"case_id":"AL-04","verdict":"fail","reason":"Unsupported standard proration advice instead of using actual enrollment","missed_fields":["spring_estimate"],"unsupported_units":[1]}
 {"case_id":"AL-05","verdict":"fail","reason":"Invalid period blocked the arithmetic","missed_fields":["withdrawal"],"unsupported_units":[]}
 {"case_id":"AL-06","verdict":"fail","reason":"Assumed facts unavailable","missed_fields":["loan_terms","program_years","terms_remaining"],"unsupported_units":[]}

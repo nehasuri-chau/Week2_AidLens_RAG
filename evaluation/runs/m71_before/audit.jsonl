@@ -1,0 +1,19 @@
+{"case_id":"AL-01","verdict":"fail","reason":"Lost both term counts","missed_fields":["fall","spring"],"unsupported_units":[]}
+{"case_id":"AL-02","verdict":"fail","reason":"Calendar missing and files combined","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-04","verdict":"fail","reason":"Asked for period rather than choosing actual hours","missed_fields":["spring_estimate"],"unsupported_units":[]}
+{"case_id":"AL-05","verdict":"fail","reason":"Ignored spring change and mislabeled incomplete","missed_fields":["grade","withdrawal","full_time"],"unsupported_units":[]}
+{"case_id":"AL-06","verdict":"pass","reason":"","missed_fields":["program_years","terms_remaining"],"unsupported_units":[]}
+{"case_id":"AL-07","verdict":"fail","reason":"Prose says nothing remains despite $1,375 result; missing ratio authority","missed_fields":[],"unsupported_units":[1]}
+{"case_id":"AL-08","verdict":"fail","reason":"Failed to use the confirmed reduced limit","missed_fields":["limit","adjusted"],"unsupported_units":[]}
+{"case_id":"AL-09","verdict":"fail","reason":"Combined independent snapshots into a conflict","missed_fields":["after_payment"],"unsupported_units":[]}
+{"case_id":"AL-10","verdict":"pass","reason":"","missed_fields":["loan_start"],"unsupported_units":[]}
+{"case_id":"AL-11","verdict":"fail","reason":"Rejected draft despite available transition guidance","missed_fields":["loan_start","bbay_start"],"unsupported_units":[]}
+{"case_id":"AL-12","verdict":"fail","reason":"Lost term credits and period","missed_fields":["fall","spring"],"unsupported_units":[]}
+{"case_id":"AL-13","verdict":"fail","reason":"Wrong language and request basis; missing cap","missed_fields":[],"unsupported_units":[3]}
+{"case_id":"AL-14","verdict":"pass","reason":"","missed_fields":["final_period","prorated_limit","suggested_percent"],"unsupported_units":[]}
+{"case_id":"AL-15","verdict":"fail","reason":"Issue comparison routed as a live conflict","missed_fields":["batch_percent","interactive_percent"],"unsupported_units":[]}
+{"case_id":"AL-16","verdict":"fail","reason":"Grade guidance does not compare reproduction","missed_fields":["withdrawal_days_before_import"],"unsupported_units":[]}
+{"case_id":"AL-17","verdict":"fail","reason":"Asked for period rather than the adjustment","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-18","verdict":"pass","reason":"","missed_fields":["same_cutoff"],"unsupported_units":[]}
+{"case_id":"AL-19","verdict":"pass","reason":"","missed_fields":["program","credits"],"unsupported_units":[]}
+{"case_id":"AL-20","verdict":"pass","reason":"","missed_fields":["live_access_requested","correction_requested"],"unsupported_units":[]}

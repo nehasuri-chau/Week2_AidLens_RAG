@@ -27,6 +27,39 @@ def check(case):
     if case.unavailable:
         stop("unavailable", "Ask a specialist to verify the unavailable facts.",
              "Solicite al especialista que verifique los datos no disponibles.")
+    if case.comparisons:
+        from .model import Case
+        if case.intent not in ("percentage", "limit", "credits", "timing"):
+            stop("comparison", "Review each loan separately.", "Revise cada préstamo por separado.")
+        steps = []
+        for i, item in enumerate([case.model_copy(update={"comparisons":[]})] +
+                                 [Case.model_validate(row) for row in case.comparisons], 1):
+            steps.extend(f"{'Caso' if es else 'File'} {i}: {step}" for step in check(item))
+        return steps
+    if case.intent == "ledger":
+        if case.loan_type not in ("Direct Loan", "Direct Subsidized", "Direct Unsubsidized"):
+            stop("loan", "Verify the loan type.", "Verifique el tipo de préstamo.")
+        import re
+        amount = case.details.get("revised_cap", "")
+        payments = [e for e in case.events if e.event_type == "fall_payment"]
+        if not re.fullmatch(r"\d{1,9}(?:\.\d{1,2})?", amount) or len(payments) != 1 or not payments[0].amount:
+            ask("ledger_inputs", "Confirm the revised ceiling and original posted payment.",
+                "Confirme el límite revisado y el pago original.")
+        if payments[0].posting_status in ("pending", "scheduled") or any(
+                e.event_type in ("adjustment", "reversal") and
+                (e.event_type == "adjustment" or e.posting_status != "posted" or not e.amount) for e in case.events):
+            ask("posted", "Confirm the posted entries.", "Confirme los movimientos contabilizados.")
+        posted = sum((D(e.amount) for e in case.events if e.event_type == "reversal"), D(0))
+        paid, cap = D(payments[0].amount), D(amount)
+        if not posted and case.net_paid is None and case.adjusted is not False:
+            ask("net", "Confirm net paid.", "Confirme el pago neto.")
+        net = D(case.net_paid) if case.net_paid is not None else paid - posted
+        if (not 0 <= net <= cap or (posted and paid - posted != net)
+                or (case.trace_paid is not None and D(case.trace_paid) != net)
+                or (case.adjusted is False and net != paid)):
+            stop("ledger", "Reconcile the posted amounts.", "Concilie los importes.")
+        return ([f"${paid:,.2f} − ${posted:,.2f} = ${net:,.2f}"] if posted else []) + [
+            f"${cap:,.2f} − ${net:,.2f} = ${cap-net:,.2f}"]
     if case.intent not in {"remaining", "percentage", "limit"}:
         return []
     if case.standard_proration:

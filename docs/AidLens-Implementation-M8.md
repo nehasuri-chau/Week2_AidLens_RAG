@@ -49,17 +49,17 @@ Copy [.env.example](../.env.example) to .env only if absent. Configure OPENROUTE
 
 The five topic families are withdrawals (1xx), grades (2xx), limits and rounding (3xx), year/type selection (4xx), and standard proration (5xx). The Jira examples concern build 26.2; check each status and version before comparing with 26.3. A shared topic or linked ID is not independent corroboration. A matching current-case trace is needed to describe actual execution. Without it, state “execution unverified” when relevant; a policy question can still be answered.
 
-The [cases](../evaluation/cases.jsonl) are inputs only. Join the [answer key](../evaluation/answer_key.jsonl) **after** predictions have been saved. Never index this document, the evaluation directory or test fixtures. Do not route by ticket ID, inject gold sources or tune prompts with copied evaluation examples. Preserve the [59-file checksum snapshot](../evaluation/v1.lock.json); version any approved changes separately. Follow the [review procedure](../evaluation/README.md).
+The [cases](../evaluation/cases.jsonl) are inputs only. Join the [answer key](../evaluation/answer_key.jsonl) **after** predictions have been saved. Never index this document, the evaluation directory or test fixtures. Do not route by ticket ID, inject gold sources or tune prompts with copied evaluation examples. Preserve the [59-file checksum snapshot](../evaluation/v2.lock.json); version any approved changes separately. Follow the [review procedure](../evaluation/README.md).
 
 Input: case_id, language, question, and any synthetic attachments supplied with the initial ticket. Include all facts available to the app in the input itself. Key: case_id, category, expected_fields (including explicit nulls and event order), required_source_ids, acceptable_alternative_groups, expected_route, acceptable_conclusion, required_calculation or follow-up, prohibited_claims, review_status. Allow empty source sets for genuinely unsupported requests. Do not require citations to evidence the system should not retrieve.
 
-These are the existing v1 coverage slots, not instructions to recreate them. Cases 03 and 13 are Spanish. The JSONL key governs scoring.
+These are the current v2 coverage slots, not instructions to recreate them. Cases 21 and 13 are Spanish. The JSONL key governs scoring.
 
 | ID | Primary category | Investigation to check |
 |---|---|---|
 | 01 | Enrollment | Compare full-time enrollment with the institution's full-year denominator. |
 | 02 | Enrollment | Contrast two part-time terms with one full-time and one part-time term. |
-| 03 | Enrollment | Spanish: distinguish registered from earned credits after an earned F with attendance confirmed. |
+| 21 | Enrollment | Spanish: determine the annual enrollment percentage across two semesters. |
 | 04 | Across periods | Spring registration rises after a fall estimate; identify which snapshot to use. |
 | 05 | Across periods | Fall incomplete without withdrawal; spring hours change independently. |
 | 06 | Across periods | Spring-only borrowing with more coursework required; distinguish loan duration from program completion. |

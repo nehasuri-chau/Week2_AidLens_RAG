@@ -1,6 +1,8 @@
 # Week2_AidLens_RAG
 
-[Implementation prompt and M8 handoff](docs/AidLens-Implementation-M8.md) · [Evaluation report](evaluation/report.md)
+**[Start here: current implementation prompt through M9](docs/AidLens-Implementation-M9.md)**
+
+[M7.1 reliability spec](docs/AidLens-Implementation-M7.1.md) · [Original M8 handoff](docs/AidLens-Implementation-M8.md) · [Evaluation report](evaluation/report.md)
 
 ## AidLens · local setup
 
@@ -134,7 +136,7 @@ the labeled local retrieval view, not the draft as an evaluated answer.
    values, correct source text and confirm continued enrollment. Alternatively
    send a correction using the follow-up box and recheck the updated facts.
 4. **New case** clears per-case state. Try **Ledger conflict** (simulated
-   handoff, no external action) or **Consulta en español** (grade guidance).
+   handoff, no external action) or **Consulta en español** (annual enrollment percentage).
    Expand evidence to inspect the precise source line and full summary.
 
 The application separates structured extraction and human review from the
@@ -159,12 +161,13 @@ These are offline. Scoring rebuilds results.csv and metrics.json from saved
 runs with audit.jsonl annotations. The search comparison prints JSONL to stdout.
 To collect a **new paid** run, use a fresh name:
 
-    uv run python -m aidlens.evaluate trial_01 --workers 4 --extraction v1
+    uv run python -m aidlens.evaluate trial_01 --workers 4 --extraction v4
 
 OpenRouter sees only synthetic inputs and selected excerpts. Never substitute
 private tickets. Existing run folders cannot be overwritten. The original
 baseline/revised/compact runs used extraction prompts v1/v2/v3 respectively
-and draft v1. New runs also include the safeguards described in the report.
+and draft v1. M7.1 uses sparse extraction v4, bilingual domain expansion,
+checked local response templates for supported operations, and draft v2 for other questions.
 Review predictions against the key before adding an audit.jsonl in that run
 folder, following the report's rubric. Do not copy prior verdicts. Then rerun
 score.py. No evaluation files belong in the retrieval index.
@@ -179,3 +182,9 @@ inventory shows all five synthetic specifications, not just search results.
 Related IDs come from topic mappings for this inventory; differences are
 review prompts, not evidence that a test passed or that coverage is absent.
 Editing the timeline or starting a new case removes old proposals.
+
+## M7.1 · reliability update
+
+The current app uses v4 observations, bilingual search expansion and reviewed
+evidence-bound wording for numerical cases and selected policy comparisons.
+Some answers use local templates, not a second generative call. The last three v1 runs scored 15/20. V2 retained 19 tickets and changed one; the new hosted score is 16/20. The shared cases contributed 15 resolutions in both final runs. See the [versioned report](evaluation/report.md) and [spec](docs/AidLens-Implementation-M7.1.md). Run `uv run python evaluation/replay.py` for an offline comparison against stored v2 predictions, not a fresh score.

@@ -73,11 +73,15 @@ def score(folder):
 if __name__ == "__main__":
     results, metrics = [], {}
     for folder in sorted((BASE/"runs").glob("*/audit.jsonl")):
+        meta = json.loads((folder.parent/"metadata.json").read_text())
+        if meta.get("benchmark") != "v2":
+            continue  # Retired v1 cases are never joined to v2 expectations.
         rows, metrics[folder.parent.name] = score(folder.parent)
         results.extend(rows)
-    metrics["focused"] = retrieval(keyed(BASE/"runs/focused.jsonl"), keyed(BASE/"answer_key.jsonl"))
+    if not results:
+        raise SystemExit("No reviewed v2 runs; existing exports left intact.")
     with (BASE/"results.csv").open("w", newline="", encoding="utf-8-sig") as out:
-        writer = csv.DictWriter(out, fieldnames=results[0].keys())
+        writer = csv.DictWriter(out, fieldnames=results[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(results)
     with (BASE/"results.csv").open(encoding="utf-8-sig") as saved:

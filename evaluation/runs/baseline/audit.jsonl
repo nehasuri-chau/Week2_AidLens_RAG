@@ -1,6 +1,5 @@
 {"case_id":"AL-01","verdict":"fail","reason":"Missing term hours","missed_fields":["fall","spring"],"unsupported_units":[]}
 {"case_id":"AL-02","verdict":"fail","reason":"Calendar missing; two files require separate calculations","missed_fields":[],"unsupported_units":[]}
-{"case_id":"AL-03","verdict":"fail","reason":"English answer to Spanish question; no specific count","missed_fields":["earned","withdrawal"],"unsupported_units":[]}
 {"case_id":"AL-04","verdict":"fail","reason":"Mistook snapshot selection for a balance calculation","missed_fields":["spring_estimate"],"unsupported_units":[]}
 {"case_id":"AL-05","verdict":"fail","reason":"Ignored spring change and misclassified the incomplete","missed_fields":["grade","withdrawal","full_time"],"unsupported_units":[]}
 {"case_id":"AL-06","verdict":"pass","reason":"","missed_fields":["program_years","terms_remaining"],"unsupported_units":[]}

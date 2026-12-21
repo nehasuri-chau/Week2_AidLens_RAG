@@ -10,6 +10,7 @@ from tempfile import NamedTemporaryFile
 
 from .config import ROOT, EMBEDDING_MODEL, EMBEDDING_REVISION
 from .ingest import corpus, chunk_documents
+from .query import expand
 
 import faiss
 import numpy as np
@@ -84,7 +85,7 @@ class Retriever:
             raise TypeError("Pass confirmed events as a sequence, not a single string")
         if mode not in MODES or not question.strip():
             raise ValueError("Supply a nonempty question and a supported mode")
-        query = "\n".join([question, *confirmed])
+        query = "\n".join([expand(question), *confirmed])
         eligible = [i for i, row in enumerate(self.rows)
                     if compatible(row, award_year, loan_type, transition)]
         if not eligible:

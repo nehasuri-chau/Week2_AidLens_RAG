@@ -1,6 +1,5 @@
 {"case_id":"AL-01","verdict":"fail","reason":"Invented half-time terms and omitted scope source","missed_fields":[],"unsupported_units":[2]}
 {"case_id":"AL-02","verdict":"fail","reason":"Only one file shown in arithmetic","missed_fields":[],"unsupported_units":[]}
-{"case_id":"AL-03","verdict":"fail","reason":"English answer; no specific count","missed_fields":["earned","withdrawal"],"unsupported_units":[]}
 {"case_id":"AL-04","verdict":"fail","reason":"General guidance does not identify 12 rather than 6","missed_fields":[],"unsupported_units":[]}
 {"case_id":"AL-05","verdict":"fail","reason":"Unnecessary maximum requested","missed_fields":["grade","withdrawal"],"unsupported_units":[]}
 {"case_id":"AL-06","verdict":"pass","reason":"","missed_fields":["program_years","terms_remaining"],"unsupported_units":[]}

@@ -43,10 +43,10 @@ class Event(Record):
     evidence_span: str
 
 
-class Case(Record):
+class LegacyCase(Record):
     language: Literal["en", "es"]
     intent: Literal["remaining", "limit", "percentage", "grade", "timing",
-                    "scope", "proration", "product", "unsupported"]
+                    "scope", "proration", "product", "unsupported", "ledger", "credits", "issue"]
     loan_type: str | None
     award_year: str | None
     academic_year: str | None
@@ -65,6 +65,12 @@ class Case(Record):
     conflicts: list[str]
     unavailable: bool
     events: list[Event]
+
+
+class Case(LegacyCase):
+    structured: bool = False
+    details: dict[str, str] = {}
+    comparisons: list[dict] = []
 
 
 class Claim(Record):
@@ -96,7 +102,7 @@ def call(name, schema, payload, *, version="v1"):
     model, key = provider_settings()
     if not model or not key:
         raise ProviderError("Missing configuration")
-    if version not in ("v1", "v2", "v3"):
+    if version not in ("v1", "v2", "v3", "v4"):
         raise ValueError("Unknown prompt version")
     prompt = (ROOT / "prompts" / f"{name}-{version}.txt").read_text()
     try:
@@ -125,17 +131,24 @@ def guard_adjustment(case, text):
     return case
 
 
-def extract(question, previous=None, reply="", *, version="v1"):
+def extract(question, previous=None, reply="", *, version="v4"):
     if not safe(question) or (reply and not safe(reply)):
         raise ValueError("Use a short synthetic ticket without identifying details.")
     if previous and previous.adjusted is None and re.fullmatch(
             r"(no adjustment|not adjusted|sin ajuste|no hubo ajuste)[.! ]*", reply.strip(), re.I):
-        return previous.model_copy(update={"adjusted": False})
+        return previous.model_copy(update={"adjusted": False,
+                                           "details": {**previous.details, "adjusted": "false"}})
+    if previous and re.fullmatch(r"(unknown|not available|i (do not|don't) know|no sé|no disponible)[.! ]*",
+                                 reply.strip(), re.I):
+        return previous.model_copy(update={"unavailable": True})
     reviewed = previous.model_dump(mode="json") if previous else None
     if reviewed and not safe(json.dumps(reviewed, ensure_ascii=False)):
         raise ValueError("Remove private data from the reviewed case.")
-    case = call("extract", Case, {"question": question, "reviewed": reviewed, "reply": reply},
-                version=version)
+    payload = {"question": question, "reviewed": reviewed, "reply": reply}
+    if version == "v4":
+        from .intake import Intake, normalize
+        return normalize(call("extract", Intake, payload, version=version), question + " " + reply)
+    case = Case.model_validate(call("extract", LegacyCase, payload, version=version).model_dump())
     if previous and previous.adjusted is False and case.adjusted is False:
         return case
     return guard_adjustment(case, reply or question)

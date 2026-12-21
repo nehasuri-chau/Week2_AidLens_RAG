@@ -93,6 +93,7 @@ def test_ui_reset(monkeypatch):
     from streamlit.testing.v1 import AppTest
     import aidlens.graph as graph
     monkeypatch.setattr(graph, "review", lambda *_: case())
+    monkeypatch.setattr("aidlens.config.provider_settings", lambda: ("mock-model", "mock-key"))
     app = AppTest.from_file("../app.py", default_timeout=20).run()
 
     def click(label):
@@ -158,6 +159,7 @@ def test_qa_button_and_reset(monkeypatch):
     import aidlens.graph as graph
     from streamlit.testing.v1 import AppTest
     monkeypatch.setattr(graph, "review", lambda *_: case())
+    monkeypatch.setattr("aidlens.config.provider_settings", lambda: ("mock-model", "mock-key"))
     app = AppTest.from_file("../app.py", default_timeout=20).run()
     for label in ("Spring balance", "Review timeline", "Confirm & investigate", "Generate QA scenarios"):
         next(b for b in app.button if b.label == label).click().run()

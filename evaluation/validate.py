@@ -65,18 +65,18 @@ def corpus():
 
 
 def validate(cases, keys, sources):
-    expected = {f"AL-{i:02d}" for i in range(1, 21)}
+    expected = {f"AL-{i:02d}" for i in range(1, 22) if i != 3}
     check(set(cases) == set(keys) == expected, "Case/key IDs")
     check(len({r["question"].strip().casefold() for r in cases.values()}) == 20,
           "Repeated question")
     check(Counter(k["category"] for k in keys.values()) == CATEGORIES, "Category counts")
     check(Counter(k["expected_route"] for k in keys.values()) ==
-          dict(answer=16, clarify=1, escalate=3), "v1 route counts")
+          dict(answer=16, clarify=1, escalate=3), "v2 route counts")
     for cid, case in cases.items():
         key = keys[cid]
         check(set(case) == {"case_id", "language", "question"} and case["question"].strip(),
               f"{cid}: unexpected input fields or empty question")
-        check(case["language"] == ("es" if cid in ("AL-03", "AL-13") else "en"), cid)
+        check(case["language"] == ("es" if cid in ("AL-21", "AL-13") else "en"), cid)
         check(isinstance(key["expected_fields"], dict) and key["expected_fields"]
               and key["acceptable_conclusion"] and key["prohibited_claims"], cid)
         check(key["review_status"] in ("pending", "approved", "revise"), cid)
@@ -92,7 +92,7 @@ def validate(cases, keys, sources):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--freeze", action="store_true", help="Create, never replace, v1 lock")
+    parser.add_argument("--freeze", action="store_true", help="Create, never replace, v2 lock")
     args = parser.parse_args()
     sources, paths = corpus()
     inputs = [HERE / name for name in ("cases.jsonl", "answer_key.jsonl")]
@@ -101,7 +101,7 @@ def main():
     files = sorted(paths | set(inputs) | {MANIFEST, HERE / "review.md"})
     hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
               for p in files}
-    lock = HERE / "v1.lock.json"
+    lock = HERE / "v2.lock.json"
     if args.freeze:
         with lock.open("x", encoding="utf-8") as out:
             json.dump(hashes, out, indent=2)
@@ -109,7 +109,7 @@ def main():
     frozen = json.loads(read(lock))
     changed = [p for p in hashes.keys() | frozen.keys() if hashes.get(p) != frozen.get(p)]
     check(not changed, f"Snapshot drift: {sorted(changed)}")
-    print(f"PASS: {len(paths)} sources, {len(cases)} joined tickets, {len(files)} v1 hashes")
+    print(f"PASS: {len(paths)} sources, {len(cases)} joined tickets, {len(files)} v2 hashes")
     for field in ("expected_route", "review_status"):
         print(field, dict(Counter(k[field] for k in keys.values())))
 

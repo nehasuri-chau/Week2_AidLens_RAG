@@ -1,0 +1,19 @@
+{"case_id":"AL-01","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-02","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-04","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-05","verdict":"fail","reason":"Correct credits but ambiguous arithmetic: 12 + 8 = 20 / 24. Counted as failure; display corrected after this run.","missed_fields":[],"unsupported_units":[5]}
+{"case_id":"AL-06","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-07","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-08","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-09","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-10","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-11","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-12","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-13","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-14","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-15","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-16","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-17","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-18","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-19","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-20","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}

@@ -28,7 +28,7 @@ h1,h2,h3{letter-spacing:-.035em} h1{font-weight:650}
 SAMPLES = {
     "Spring balance": "Our 2026–27 semester Direct Loan covers fall and spring. The eligible annual maximum is $5,500 and full-time is 24 credits for the year. We paid $2,750 at 12 fall credits. The student then withdrew from six and registered for six in spring. Why does spring show zero?",
     "Ledger conflict": "CampusCore 26.3, 2026–27 semester Direct Loan. For the same loan and cutoff, the current posted net is $2,250, but the current trace uses $2,750. Can we verify the balance?",
-    "Consulta en español": "Préstamo Directo no subsidiado de 2026–27. En otoño la estudiante recibió una calificación de incompleto, pero asistió y siguió inscrita. ¿La calificación por sí sola equivale a una baja?",
+    "Consulta en español": "Préstamo Directo no subsidiado, 2026–27, programa semestral. Para el año completo de otoño y primavera, la matrícula de tiempo completo equivale a 24 créditos. Tengo 10 créditos en otoño y 7 en primavera. ¿Qué porcentaje del límite anual se aplica?",
 }
 ss = st.session_state
 
@@ -170,6 +170,10 @@ def editor(c):
                 "credits_before": "Before", "credits_after": "After", "credits_removed": "Dropped",
             }, key=f"events-{revision}")
         st.markdown("#### Confirmed facts")
+        if c.structured:
+            with st.expander("Additional observations & separate files", expanded=bool(c.comparisons)):
+                st.json({"observations": c.details, "other_files": c.comparisons})
+                st.caption("Use a follow-up to correct additional observations or another file.")
         cols = st.columns(3)
         for i, (field, label) in enumerate([
                 ("award_year","Award year"), ("loan_type","Loan type"), ("loan_period","Loan period"),
@@ -295,7 +299,7 @@ else:
                 ss.result = None
                 ss.revision += 1
                 st.rerun()
-            if ss.result["route"] != "retrieval_only" and c.intent != "unsupported":
+            if not c.comparisons and ss.result["route"] != "retrieval_only" and c.intent != "unsupported":
                 qa_panel(c)
         elif "case" in ss:
             with st.container(border=True):

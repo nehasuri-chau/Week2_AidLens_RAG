@@ -7,6 +7,7 @@ from langgraph.graph import END, START, StateGraph
 from .calculate import Decision, check
 from .query import focus
 from .model import Case, Draft, ProviderError, call, safe, extract
+from .grounding import anchored_policy, authority, calculation_draft, context_steps, language_ok, lines
 
 FAQ = "FSA-2627-FAQ-"
 H4 = "FSA-2627-H4-"
@@ -27,6 +28,8 @@ class State(TypedDict, total=False):
 
 
 def requirements(c):
+    if c.structured:
+        return authority(c)
     groups = {
         "remaining": [[FAQ+"17"]], "percentage": [[H4+"RATIO"]],
         "limit": [[H4+"RATIO"]], "grade": [[FAQ+"18"]],
@@ -58,14 +61,16 @@ def search(engine, question, c=None):
         return hits
     # Retrieve missing primary evidence via independent scoped lookups. Never
     # present a document merely because a linked record mentioned its ID.
-    for group in requirements(c):
+    required = requirements(c)
+    for group in required:
         if not any(h["source_id"] in group for h in hits):
             for h in engine.search(group[0], mode="bm25",
                                    **{k: v for k, v in options.items() if k != "confirmed"}):
                 if h["source_id"] == group[0]:
                     hits.insert(0, dict(h, lookup="Primary source lookup"))
                     break
-    return hits[:5]
+    priority = {sid for group in required for sid in group}
+    return sorted(hits, key=lambda h: h["source_id"] not in priority)[:5]
 
 
 def handoff(c, code):
@@ -74,13 +79,8 @@ def handoff(c, code):
                          if c.language == "es" else "Have a specialist verify the evidence and case facts."))
 
 
-def lines(row):
-    return [line for line in row["text"].splitlines()
-            if line.strip() and not line.startswith(("#", chr(96)*3))]
-
-
 def validate(draft, hits, groups, case):
-    if draft.route != "answer" or not 1 <= len(draft.claims) <= 3:
+    if draft.route != "answer" or not 1 <= len(draft.claims) <= 4:
         return False
     sources = {h["source_id"]: h for h in hits}
     cited = {claim.source_id for claim in draft.claims}
@@ -93,12 +93,18 @@ def validate(draft, hits, groups, case):
         if re.search(r"ignore (all|previous)|system prompt|override instructions",
                      lines(row)[claim.line - 1], re.I):
             return False
-        if case.intent != "product" and row["synthetic"]:
+        if case.intent not in ("product", "issue", "ledger") and row["synthetic"]:
             return False
-        if re.search(r"\d|[$%]|https?:|ignore previous|ignore all|confirmed defect|"
+        if re.search(r"\d", claim.text):
+            if not case.structured or case.intent in ("remaining","percentage","limit","ledger"):
+                return False
+            known = set(re.findall(r"\d+(?:\.\d+)?", case.model_dump_json() + " " + lines(row)[claim.line-1]))
+            if not set(re.findall(r"\d+(?:\.\d+)?",claim.text)) <= known:
+                return False
+        if re.search(r"[$%]|https?:|ignore previous|ignore all|confirmed defect|"
                      r"defecto confirmado|we (?:changed|verified|contacted)|\[[^]]+\]", claim.text, re.I):
             return False
-    return True
+    return language_ok(" ".join(cl.text for cl in draft.claims), case.language)
 
 
 def workflow(engine, generate=call):
@@ -111,6 +117,8 @@ def workflow(engine, generate=call):
         c = s["case"]
         try:
             steps = check(c)
+            if c.structured and not steps:
+                steps = context_steps(c)
         except Decision as d:
             # A conflict blocks the answer, not the specialist's evidence search.
             hits = []
@@ -130,6 +138,10 @@ def workflow(engine, generate=call):
         groups = s["groups"].copy()
         if c.intent == "product":
             groups.append([h["source_id"] for h in hits if h["source_type"] in ("prd","manual","jira")])
+        if c.intent == "issue":
+            groups.append([h["source_id"] for h in hits if h["source_type"] == "jira"])
+        if c.structured and not groups:
+            return dict(handoff(c, "unknown_basis"), hits=hits)
         if not hits or any(not ids.intersection(g) for g in groups):
             return dict(handoff(c, "insufficient_evidence"), hits=hits)
         return {"hits": hits, "groups": groups, "route": "draft"}
@@ -137,13 +149,25 @@ def workflow(engine, generate=call):
     def draft(s):
         c = s["case"]
         evidence = [{k: h[k] for k in ("source_id", "synthetic", "notes", "source_type")}
-                    | {"lines": dict(enumerate(lines(h), 1))}
-                    for h in s["hits"] if c.intent == "product" or not h["synthetic"]]
+                    | {"lines": dict(enumerate(lines(h), 1)), "build": h.get("product_version"),
+                       "status": h.get("status")}
+                    for h in s["hits"] if c.intent in ("product", "issue") or not h["synthetic"]]
         try:
-            result = generate("draft", Draft, {
+            if c.structured and c.intent in ("remaining", "percentage", "limit", "ledger"):
+                return {"draft": calculation_draft(c, s["hits"], s["steps"])}
+            if c.structured:
+                bound = anchored_policy(c, s["hits"])
+                if bound:
+                    return {"draft": bound}
+            payload = {
                 "question": s["question"], "reviewed_facts": c.model_dump(mode="json"),
                 "route": "answer", "required_groups": s["groups"],
-                "verified_arithmetic": s["steps"], "evidence": evidence})
+                "verified_arithmetic": s["steps"], "evidence": evidence}
+            if c.structured and generate is call:
+                payload["language"] = "SPANISH ONLY" if c.language == "es" else "ENGLISH ONLY"
+                result = generate("draft", Draft, payload, version="v2")
+            else:
+                result = generate("draft", Draft, payload)
             return {"draft": Draft.model_validate(result)}
         except ProviderError:
             return dict(route="retrieval_only", code="provider", steps=[])

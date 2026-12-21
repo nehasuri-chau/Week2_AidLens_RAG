@@ -48,7 +48,7 @@ def run(name, workers, version):
     if not model or not key:
         raise RuntimeError("Configure OpenRouter before evaluating")
     tickets = records(BASE/"cases.jsonl")
-    lock = json.loads((BASE/"v1.lock.json").read_text())
+    lock = json.loads((BASE/"v2.lock.json").read_text())
     for path, expected in lock.items():
         if path.startswith("evaluation/") and path != "evaluation/cases.jsonl":
             continue
@@ -60,7 +60,7 @@ def run(name, workers, version):
     engine = load()
     encoder()
     graph = workflow(engine)
-    meta = dict(run=name, workers=workers, extraction=version, utc=datetime.now(timezone.utc).isoformat(),
+    meta = dict(run=name, benchmark="v2", workers=workers, extraction=version, utc=datetime.now(timezone.utc).isoformat(),
                 cold_seconds=round(perf_counter()-start, 3), model=model,
                 embedding_revision=EMBEDDING_REVISION, index=engine.fingerprint,
                 hashes={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -80,6 +80,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name")
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--extraction", choices=("v1", "v2", "v3"), default="v1")
+    parser.add_argument("--extraction", choices=("v1", "v2", "v3", "v4"), default="v4")
     args = parser.parse_args()
     run(args.name, args.workers, args.extraction)

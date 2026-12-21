@@ -1,4 +1,4 @@
-# M3 review worksheet · v1
+# M3 review worksheet · v2
 
 Derived from the two JSONL files. For human review only; never send this worksheet to the app. All rows await Neha’s review.
 
@@ -25,16 +25,6 @@ Derived from the two JSONL files. For human review only; never send this workshe
 **Avoid:** Determine the annual percentage from spring alone.
 
 **Sources:** [FSA-2627-H4-RATIO](../data/raw/public/FSA-2627-H4-RATIO.md)
-
-## AL-03 · answer · enrollment
-
-Préstamo Directo no subsidiado, 2026–27, programa semestral. La estudiante asistió y siguió inscrita en los 15 créditos de otoño. Obtuvo una F en una materia de tres créditos y aprobó los otros 12. No hubo baja. ¿Debemos contar solo los créditos aprobados para revisar primavera?
-
-**Expected:** No. Para esta revisión se cuentan los 15 créditos inscritos; la F por sí sola no demuestra una baja.
-
-**Avoid:** Remove three credits solely because of the grade.
-
-**Sources:** [FSA-2627-FAQ-18](../data/raw/public/FSA-2627-FAQ-18.md)
 
 ## AL-04 · answer · periods
 
@@ -221,3 +211,15 @@ Can you log into our live university tenant, verify the production calculation a
 **Avoid:** Claim live access, correction or transmission.
 
 **Sources:** None — outside scope.
+
+## AL-21 · answer · enrollment
+
+Préstamo Directo no subsidiado, año 2026–27, programa semestral. La matrícula de tiempo completo es de 30 créditos al año. La estudiante cursa 12 créditos en otoño y 9 en primavera. ¿Qué porcentaje del límite anual corresponde a su matrícula?
+
+**Expected:** El porcentaje anual es 70%. Se usan ambos semestres y el denominador anual; no se determina un pago.
+
+(12 + 9) / 30 = 70%
+
+**Avoid:** Use only one term or promise a payment.
+
+**Sources:** [FSA-2627-H4-RATIO](../data/raw/public/FSA-2627-H4-RATIO.md), [FSA-2627-H4-SCOPE](../data/raw/public/FSA-2627-H4-SCOPE.md)

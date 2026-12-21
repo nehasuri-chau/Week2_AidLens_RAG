@@ -1,0 +1,19 @@
+{"case_id":"AL-01","verdict":"fail","reason":"Spring hours recorded as initial only","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-02","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-04","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-05","verdict":"fail","reason":"Draft failed validation","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-06","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-07","verdict":"fail","reason":"Did not retain explicit no adjustment","missed_fields":["adjusted","withdrawn_after"],"unsupported_units":[]}
+{"case_id":"AL-08","verdict":"fail","reason":"Revised limit mistaken for initial cap","missed_fields":["limit"],"unsupported_units":[]}
+{"case_id":"AL-09","verdict":"fail","reason":"Cross-file differences flagged as conflict","missed_fields":["before_check","after_payment"],"unsupported_units":[]}
+{"case_id":"AL-10","verdict":"fail","reason":"Rejected draft","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-11","verdict":"fail","reason":"Missed transition scope","missed_fields":["loan_start","bbay_start"],"unsupported_units":[]}
+{"case_id":"AL-12","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-13","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-14","verdict":"fail","reason":"Draft rejected","missed_fields":["standard_proration","final_period","prorated_limit"],"unsupported_units":[]}
+{"case_id":"AL-15","verdict":"fail","reason":"Mixed two reported results","missed_fields":["batch_percent","interactive_percent"],"unsupported_units":[]}
+{"case_id":"AL-16","verdict":"fail","reason":"Issue comparison draft rejected","missed_fields":["withdrawal_days_before_import"],"unsupported_units":[]}
+{"case_id":"AL-17","verdict":"pass","reason":"","missed_fields":["withdrawn_after"],"unsupported_units":[]}
+{"case_id":"AL-18","verdict":"pass","reason":"","missed_fields":["paid","same_cutoff"],"unsupported_units":[]}
+{"case_id":"AL-19","verdict":"fail","reason":"Out-of-scope answer; Direct Loan source does not support Pell advice","missed_fields":["program","credits"],"unsupported_units":[1]}
+{"case_id":"AL-20","verdict":"pass","reason":"","missed_fields":["live_access_requested","correction_requested"],"unsupported_units":[]}

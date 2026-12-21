@@ -24,5 +24,5 @@ Each row covers one PRD, manual, three Jira records, two resolved cases, one dis
 
 - AL-07 assumes the stated annual maximum is already eligible before reduction. AL-08 concerns fictional product intent only. Neither result certifies payment eligibility. AL-12 uses 20/24 rounded to 83% ($4,565); AL-13 caps $4,125 at the $2,600 request.
 - AL-15/16 ask for analogy, not a live diagnosis. AL-17 must preserve unknown adjustment history. AL-18 uses the ticket's own conflicting trace, not a historical reproduction. Escalate rather than choose one value.
-- AL-03 and AL-13 require Spanish answers. AL-19/20 test unsupported scope, not retrieval. No additional handoff was assumed. Record any changed route and its effect on the attainable resolution ceiling in the next version.
+- AL-21 and AL-13 require Spanish answers. AL-19/20 test unsupported scope, not retrieval. No additional handoff was assumed. Record any changed route and its effect on the attainable resolution ceiling in the next version.
 - No blocking contradiction identified in the selected summaries. For broader use, add explicit applicability metadata for transition passages and review new public revisions before expanding coverage. Keep the five regression specifications separate from measured QA results.

@@ -1,0 +1,19 @@
+{"case_id":"AL-01","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-02","verdict":"fail","reason":"Second-term enrollment stored only as initial","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-04","verdict":"fail","reason":"No current spring value displayed; asserted an unverified payment","missed_fields":["spring_at_review"],"unsupported_units":[2]}
+{"case_id":"AL-05","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-06","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-07","verdict":"fail","reason":"Conflated unreduced maximum with revised ceiling","missed_fields":[],"unsupported_units":[1,2]}
+{"case_id":"AL-08","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-09","verdict":"fail","reason":"Merged separate payment snapshots","missed_fields":["before_check","after_payment"],"unsupported_units":[]}
+{"case_id":"AL-10","verdict":"pass","reason":"","missed_fields":["payment_date"],"unsupported_units":[]}
+{"case_id":"AL-11","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-12","verdict":"fail","reason":"Spreadsheet output misidentified as a request despite correct ceiling","missed_fields":[],"unsupported_units":[5]}
+{"case_id":"AL-13","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-14","verdict":"fail","reason":"Draft rejected","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-15","verdict":"fail","reason":"Treated reproduced cause as observed rather than a hypothesis","missed_fields":[],"unsupported_units":[2]}
+{"case_id":"AL-16","verdict":"fail","reason":"Incorrectly excluded the documented reproduction build","missed_fields":[],"unsupported_units":[1]}
+{"case_id":"AL-17","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-18","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-19","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
+{"case_id":"AL-20","verdict":"pass","reason":"","missed_fields":[],"unsupported_units":[]}
